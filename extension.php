@@ -28,7 +28,7 @@ use Klxm\Newsletter\SiteController;
 return [
     'name' => 'newsletter',
     'label' => 'Newsletter – Anmeldung, Versand, Rückläufer',
-    'version' => '0.7.0',
+    'version' => '0.7.1',
     'requires' => '>=1.0.0',
     'description' => 'Newsletter mit Double-Opt-in, Verteilern und gedrosseltem Versand – über den eigenen SMTP-Server (Rückläufer per IMAP) oder Mailjet (SMTP oder API, Rückläufer per Webhook). Hard und Soft Bounces, Beschwerden und Sperrliste.',
     'author' => 'KLXM Crossmedia GmbH and contributors',
@@ -67,6 +67,7 @@ return [
         }
         $x->blocks(['newsletter_signup' => ['label' => __('Newsletter-Anmeldung'), 'icon' => 'envelope-simple', 'group' => 'Formulare',
             'help' => __('Formular zur Anmeldung mit Bestätigung per E-Mail (Double-Opt-in). Verteiler und Texte: Verwaltung → Newsletter.'),
+            'admin_links' => fn(array $d): array => can(Newsletter::PERM) ? [['label' => 'Newsletter', 'short' => 'Newsletter', 'href' => url('/admin/newsletter')]] : [],   // Seiten-Editor (Core\Blocks\AdminLinks)
             'fields' => [
                 ['name' => 'title', 'label' => __('Überschrift'), 'type' => 'text', 'max' => 120, 'default' => 'Newsletter abonnieren'],
                 ['name' => 'text', 'label' => __('Text (optional)'), 'type' => 'richtext'],

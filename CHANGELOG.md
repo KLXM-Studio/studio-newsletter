@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.1 – 2026-11-30
+
+- Seiten-Editor: Block verlinkt in die Verwaltung (`admin_links`, KLXM Studio `Core\Blocks\AdminLinks`; ältere Kerne ignorieren die Angabe).
+
 ## 0.7.0 – 2026-11-21
 
 Altbestand übernehmen und bestätigen lassen (Re-Permission):
